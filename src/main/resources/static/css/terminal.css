@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a1a;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.terminal {
+    width: 90%;
+    max-width: 900px;
+    height: 80vh;
+    background: #2b2b2b;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #404040;
+}
+
+/* Terminal Header */
+.terminal-header {
+    background: #3a3a3a;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #4a4a4a;
+    user-select: none;
+}
+
+.terminal-title {
+    color: #ccc;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.title-text {
+    color: #98fb98;
+}
+
+.terminal-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.close { background: #ff5f56; }
+.minimize { background: #ffbd2e; }
+.maximize { background: #27c93f; }
+
+/* Terminal Body */
+.terminal-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #2b2b2b;
+    color: #f0f0f0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.terminal-line {
+    margin-bottom: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.prompt {
+    color: #98fb98;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.command {
+    color: #f0f0f0;
+}
+
+.output {
+    color: #87ceeb;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* System Messages */
+.system-message {
+    color: #ffd700;
+    font-style: italic;
+}
+
+/* Chat Messages */
+.chat-message {
+    margin-left: 20px;
+    border-left: 2px solid #404040;
+    padding-left: 10px;
+}
+
+.chat-user {
+    color: #98fb98;
+    font-weight: bold;
+}
+
+.chat-text {
+    color: #f0f0f0;
+}
+
+/* Private Messages */
+.private-message {
+    background: #3a3a3a;
+    border-left: 2px solid #ff9800;
+}
+
+.private-message .chat-user {
+    color: #ff9800;
+}
+
+/* Voice Status */
+.voice-status {
+    background: #333;
+    padding: 8px 15px;
+    border-top: 1px solid #4a4a4a;
+    border-bottom: 1px solid #4a4a4a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.status-indicator {
+    color: #ff4444;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.status-text {
+    color: #aaa;
+}
+
+.voice-level {
+    flex: 1;
+    height: 4px;
+    background: #404040;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.level-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #98fb98, #87ceeb);
+    width: 0%;
+    transition: width 0.1s;
+}
+
+/* Terminal Input */
+.terminal-input-line {
+    padding: 15px;
+    background: #333;
+    border-top: 2px solid #4a4a4a;
+    display: flex;
+    align-items: center;
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #f0f0f0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+.terminal-input::placeholder {
+    color: #666;
+}
+
+/* User List */
+.user-item {
+    color: #87ceeb;
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.voice-indicator {
+    color: #ff9800;
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* Scrollbar */
+.terminal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+    background: #2b2b2b;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 5px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .terminal {
+        width: 95%;
+        height: 95vh;
+        border-radius: 0;
+    }
+
+    .terminal-header {
+        padding: 8px 12px;
+    }
+
+    .terminal-body {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+/* Loading Animation */
+.loading:after {
+    content: '...';
+    animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}

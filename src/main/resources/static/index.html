@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL CHAT v1.0</title>
+    <link rel="stylesheet" href="/css/terminal.css">
+</head>
+<body>
+<div class="terminal">
+    <!-- Terminal Header -->
+    <div class="terminal-header">
+        <div class="terminal-title">
+            <span class="title-text">TERMINAL CHAT v1.0 [VOICE ENABLED]</span>
+        </div>
+        <div class="terminal-controls">
+            <span class="control close"></span>
+            <span class="control minimize"></span>
+            <span class="control maximize"></span>
+        </div>
+    </div>
+
+    <!-- Terminal Body -->
+    <div class="terminal-body" id="terminalBody">
+        <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">System initialized</span>
+        </div>
+        <div class="terminal-line">
+            <span class="prompt">$</span>
+            <span class="command">Type /help for available commands</span>
+        </div>
+        <div class="terminal-line">
+            <span class="prompt">></span>
+            <span class="output" id="output"></span>
+        </div>
+    </div>
+
+    <!-- Voice Status Bar -->
+    <div class="voice-status" id="voiceStatus">
+        <span class="status-indicator">⚫</span>
+        <span class="status-text">Voice: Disconnected</span>
+        <span class="voice-level" id="voiceLevel"></span>
+    </div>
+
+    <!-- Terminal Input -->
+    <div class="terminal-input-line">
+        <span class="prompt" id="prompt">$</span>
+        <input type="text" id="terminalInput" class="terminal-input" autofocus>
+    </div>
+</div>
+
+<!-- Hidden audio element for playback -->
+<audio id="voicePlayer" autoplay style="display: none;"></audio>
+
+<script src="/js/terminal.js"></script>
+</body>
+</html>
